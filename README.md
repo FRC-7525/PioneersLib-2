@@ -202,6 +202,23 @@ import org.team7525.util.GearRatio;
 
 Simulation classes require the robot project to run its desktop simulation configuration. Hardware-specific types such as CTRE and REV simulation objects remain provided by the corresponding vendor dependency in the robot project.
 
+## Subsystem State API
+
+`ManagedSubsystem<State>` is for subsystems whose state is selected externally, such as by a command or coordinator. `RogueSubsystem<State>` is for a subsystem that owns its transitions and evaluates registered triggers each periodic cycle. Both run the action associated with the resulting state in that cycle.
+
+State enums can carry subsystem-specific setpoints and other immutable state data. Mark a private subsystem method with `@StateAction("ZEROING")`; it runs only for that state, while other states use `runDefaultState()`. The annotation processor verifies the method shape, resolves the subsystem's `ManagedSubsystem<StateEnum>` type, and checks that every named constant exists. The enum can live in a separate source file, as shown by [IntakeState.java](src/main/java/org/team7525/subsystem/examples/IntakeState.java) and [IntakeSubsystemExample.java](src/main/java/org/team7525/subsystem/examples/IntakeSubsystemExample.java).
+
+The annotation uses a string because Java annotations cannot reference a generic enum's constants. The processor turns a typo or stale state name into a compile error rather than a runtime-only failure. The processor is included in the library artifact; robot projects using the library should put the artifact on both compile classpaths:
+
+```groovy
+dependencies {
+    implementation "org.team7525:pioneerslib-2:<version>"
+    annotationProcessor "org.team7525:pioneerslib-2:<version>"
+}
+```
+
+`@StateAction` methods must be private, non-static, no-argument, and return `void`. Duplicate mappings are compile errors. `setState(null)` is rejected, and same-state assignments do not restart the state timer or lifecycle hooks.
+
 ## Contributing
 
 Create a branch, make the smallest focused change, and run:

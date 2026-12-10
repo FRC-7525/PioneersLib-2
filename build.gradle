@@ -15,6 +15,22 @@ java {
     targetCompatibility = JavaVersion.VERSION_25
 }
 
+sourceSets {
+    stateActionProcessor
+}
+
+tasks.named("compileJava", JavaCompile) {
+    options.annotationProcessorPath = files(
+            configurations.annotationProcessor,
+            sourceSets.stateActionProcessor.output)
+}
+
+tasks.named("compileTestJava", JavaCompile) {
+    options.annotationProcessorPath = files(
+            configurations.testAnnotationProcessor,
+            sourceSets.stateActionProcessor.output)
+}
+
 def ROBOT_MAIN_CLASS = "first.Main"
 
 // Define my targets (SystemCore) and artifacts (deployable files)
@@ -115,6 +131,7 @@ application.mainClass = ROBOT_MAIN_CLASS
 wpi.java.configureTestTasks(test)
 
 jar {
+    from(sourceSets.stateActionProcessor.output)
     from('src') { into 'backup/src' }
     from('vendordeps') { into 'backup/vendordeps' }
     from('build.gradle') { into 'backup' }

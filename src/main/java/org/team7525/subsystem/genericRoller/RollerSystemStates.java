@@ -6,5 +6,9 @@ public enum RollerSystemStates implements SubsystemStates {
     BRAKE,
     COAST,
     VOLTAGE_CONTROL,
-    CLOSED_LOOP
+    CLOSED_LOOP;
+
+    public String getStateString() {
+        return this.name();
+    }
 }

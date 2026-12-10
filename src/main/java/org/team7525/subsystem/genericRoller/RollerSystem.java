@@ -112,7 +112,7 @@ public class RollerSystem extends ManagedSubsystem<RollerSystemStates> {
     }
 
     @Override
-    protected void runState() {
+    protected void runDefaultState() {
         io.updateInputs(inputs, dt);
         Logger.processInputs(inputsName, inputs);
         disconnected.set(!motorConnectedDebouncer.calculate(inputs.connected));
