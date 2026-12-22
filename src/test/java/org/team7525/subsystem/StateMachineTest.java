@@ -58,12 +58,14 @@ class StateMachineTest {
         TestManagedSubsystem subsystem = new TestManagedSubsystem();
 
         subsystem.periodic();
+        subsystem.afterPeriodic();
         assertEquals(State.IDLE, subsystem.getState());
         assertEquals(1, subsystem.defaultActionCount);
         assertEquals(0, subsystem.activeActionCount);
 
         subsystem.setState(State.ACTIVE);
         subsystem.periodic();
+        subsystem.afterPeriodic();
 
         assertEquals(1, subsystem.defaultActionCount);
         assertEquals(1, subsystem.activeActionCount);
@@ -74,6 +76,7 @@ class StateMachineTest {
         TestRogueSubsystem subsystem = new TestRogueSubsystem();
 
         subsystem.periodic();
+        subsystem.afterPeriodic();
 
         assertEquals(State.ACTIVE, subsystem.getState());
         assertEquals(1, subsystem.activeActionCount);

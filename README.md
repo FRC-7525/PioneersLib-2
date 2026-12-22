@@ -68,6 +68,12 @@ Do not reuse a version tag. Create a new tag for every published version, such a
 
 The package will appear under the repository's GitHub **Packages** tab. The release workflow uses the built-in `GITHUB_TOKEN` and requires package-writing permission, which is configured in `.github/workflows/ci.yml`.
 
+## Browse the Javadocs
+
+The `Publish Javadocs` workflow deploys the latest Javadocs from `main` to [FRC-7525.github.io/PioneersLib-2](https://frc-7525.github.io/PioneersLib-2/). It runs after each push to `main` and can also be started manually from the repository's **Actions** tab. Pull requests do not deploy documentation.
+
+To enable deployment, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow builds the existing Gradle `javadoc` task and publishes `build/docs/javadoc`. The versioned Javadocs JAR is still included with Maven releases.
+
 ## Use JitPack
 
 JitPack builds this repository directly from Git tags. It does not require a PAT on robot computers.
@@ -206,7 +212,7 @@ Simulation classes require the robot project to run its desktop simulation confi
 
 `ManagedSubsystem<State>` is for subsystems whose state is selected externally, such as by a command or coordinator. `RogueSubsystem<State>` is for a subsystem that owns its transitions and evaluates registered triggers each periodic cycle. Both run the action associated with the resulting state in that cycle.
 
-State enums can carry subsystem-specific setpoints and other immutable state data. Mark a private subsystem method with `@StateAction("ZEROING")`; it runs only for that state, while other states use `runDefaultState()`. The annotation processor verifies the method shape, resolves the subsystem's `ManagedSubsystem<StateEnum>` type, and checks that every named constant exists. The enum can live in a separate source file, as shown by [IntakeState.java](src/main/java/org/team7525/subsystem/examples/IntakeState.java) and [IntakeSubsystemExample.java](src/main/java/org/team7525/subsystem/examples/IntakeSubsystemExample.java).
+State enums can carry subsystem-specific setpoints and other immutable state data. Mark a private subsystem method with `@StateAction("ZEROING")`; it runs only for that state, while other states use `runDefaultState()`. The annotation processor verifies the method shape, resolves the subsystem's `ManagedSubsystem<StateEnum>` type, and checks that every named constant exists. The enum can live in a separate source file.
 
 The annotation uses a string because Java annotations cannot reference a generic enum's constants. The processor turns a typo or stale state name into a compile error rather than a runtime-only failure. The processor is included in the library artifact; robot projects using the library should put the artifact on both compile classpaths:
 

@@ -36,11 +36,11 @@ public abstract class ManagedSubsystem<StateType extends Enum<StateType> & Subsy
     // State operation
     public void periodic() {
         Logger.recordOutput(subsystemName + "/state", state.getStateString());
-        runCurrentStateAction();
+        Logger.recordOutput(subsystemName + "/stateTime", getStateTime());
     }
 
     public void afterPeriodic() {
-        // Custom logic to be executed after the periodic method
+        runCurrentStateAction();
     }
 
     /** Fallback behavior for states without an annotated state action. */
